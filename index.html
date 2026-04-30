@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Job Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gray-50">
+
+<nav class="bg-white shadow-md px-4 sm:px-6 py-4">
+
+  <div class="flex items-center justify-between">
+
+    <div class="text-xl sm:text-2xl font-bold text-indigo-700">
+      Freelance Hub
+    </div>
+
+    <ul class="hidden md:flex space-x-6 text-gray-700 font-medium">
+      <li class="hover:text-indigo-600 cursor-pointer">Home</li>
+      <li class="hover:text-indigo-600 cursor-pointer">Jobs</li>
+      <li class="hover:text-indigo-600 cursor-pointer">Categories</li>
+      <li class="hover:text-indigo-600 cursor-pointer">About</li>
+      <li class="hover:text-indigo-600 cursor-pointer">Contact</li>
+    </ul>
+
+    <div class="hidden md:flex items-center space-x-3">
+
+      <input type="text" placeholder="Search..."
+        class="border px-3 py-1 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400">
+
+      <button class="px-4 py-2 text-sm bg-gray-100 rounded-lg hover:bg-gray-200">
+        Login
+      </button>
+
+      <button class="px-4 py-2 text-sm bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">
+        Post Job
+      </button>
+
+    </div>
+
+    <button onclick="toggleMenu()" class="md:hidden text-2xl">
+      ☰
+    </button>
+
+  </div>
+
+  <div id="mobileMenu" class="hidden mt-4 flex flex-col space-y-3 md:hidden">
+
+    <a class="hover:text-indigo-600">Home</a>
+    <a class="hover:text-indigo-600">Jobs</a>
+    <a class="hover:text-indigo-600">Categories</a>
+    <a class="hover:text-indigo-600">About</a>
+    <a class="hover:text-indigo-600">Contact</a>
+
+    <div class="flex flex-col space-y-2 pt-2">
+
+      <input type="text" placeholder="Search..."
+        class="border px-3 py-2 rounded-lg">
+
+      <button class="bg-gray-100 py-2 rounded-lg">Login</button>
+
+      <button class="bg-indigo-600 text-white py-2 rounded-lg">
+        Post Job
+      </button>
+
+    </div>
+
+  </div>
+
+</nav>
+
+<section class="bg-gradient-to-r from-indigo-950 via-indigo-900 to-blue-900 text-white py-20">
+
+  <div class="max-w-4xl mx-auto text-center px-4">
+
+    <h1 class="text-4xl font-bold mb-8">
+      Find your dream job
+    </h1>
+
+    <!-- SEARCH BAR -->
+    <div class="bg-white rounded-xl shadow-lg flex flex-col sm:flex-row overflow-hidden">
+
+      <input id="searchInput"
+        class="flex-1 px-4 py-3 text-gray-700 outline-none"
+        placeholder="Search job title, keywords or company">
+
+      <input id="locationInput"
+        class="flex-1 px-4 py-3 text-gray-700 border-l outline-none"
+        placeholder="Location">
+
+      <button onclick="filterJobs()"
+        class="bg-indigo-600 hover:bg-indigo-700 px-8 py-3 text-white font-medium">
+        Search
+      </button>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 mt-6">
+  <div class="flex flex-wrap gap-2">
+
+    <button onclick="filterCategory('All', this)"
+      class="px-4 py-1 rounded-full bg-indigo-600 text-white">
+      All
+    </button>
+
+    <button onclick="filterCategory('Web', this)"
+      class="px-4 py-1 rounded-full bg-gray-200">
+      Web
+    </button>
+
+    <button onclick="filterCategory('AI', this)"
+      class="px-4 py-1 rounded-full bg-gray-200">
+      AI
+    </button>
+
+    <button onclick="filterCategory('Design', this)"
+      class="px-4 py-1 rounded-full bg-gray-200">
+      Design
+    </button>
+
+  </div>
+</section>
+
+<div class="max-w-7xl mx-auto px-4 mt-6">
+  <h2 class="text-xl font-semibold text-gray-800">Available Jobs</h2>
+</div>
+
+<main class="max-w-7xl mx-auto px-4 py-6">
+  <div id="jobContainer"
+    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+  </div>
+</main>
+
+<div id="jobModal" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+  
+  <div class="bg-white w-full max-w-2xl rounded-2xl p-6 relative">
+
+    <button id="closeModal" class="absolute top-3 right-3 text-gray-500 hover:text-black">
+      ×
+    </button>
+
+    <div id="modalBody"></div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
